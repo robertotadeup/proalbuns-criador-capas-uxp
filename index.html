@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Proalbuns Criador V0.5.2</h1>
+      <p id="bootStatus">Carregando...</p>
+      <div class="quickScroll">
+        <button id="btnScrollTop" type="button">↑ topo</button>
+        <button id="btnScrollDown" type="button">↓ descer painel</button>
+      </div>
+      <button id="btnVoltarPadraoTopo" class="resetDefaultBtn" type="button">↩ Redefinir tudo</button>
+    </header>
+
+    <section class="card">
+      <h2>1. Base da capa</h2>
+      <div class="grid2">
+        <label>Linha
+          <select id="linha">
+            <option value="normal">Premium / Normal</option>
+            <option value="slim">Slim</option>
+          </select>
+        </label>
+        <label>Lâminas
+          <input id="laminas" type="number" min="1" max="80" value="10" />
+        </label>
+      </div>
+      <label>Formato
+        <select id="formato"></select>
+      </label>
+      <div class="grid2">
+        <label>Frente da capa
+          <select id="ladoFrente">
+            <option value="direita">Direita</option>
+            <option value="esquerda">Esquerda</option>
+          </select>
+        </label>
+        <label>Altura base do texto
+          <select id="posicaoBase">
+            <option value="centro">Centro</option>
+            <option value="superior">Superior</option>
+            <option value="inferior">Inferior</option>
+          </select>
+        </label>
+      </div>
+      <label class="check"><input id="ajustarCanvas" type="checkbox" /> Ajustar canvas antes de montar texto</label>
+      <label class="check realTimeCheck"><input id="tempoReal" type="checkbox" checked /> Atualizar no Photoshop em tempo real ao mexer nos controles</label>
+      <p class="hint">V0.5.2: cor por lista visível. Escolheu a cor, muda no Photoshop em tempo real.</p>
+    </section>
+
+    <section class="card textCard" data-role="Nome">
+      <h2>2. Nome da capa</h2>
+      <label class="check"><input id="usarNome" type="checkbox" checked /> Usar nome</label>
+      <label>Texto
+        <input id="nomeTexto" type="text" value="" placeholder="Escreva o nome" autocomplete="off" />
+      </label>
+      <label>Fonte PostScript
+        <input id="nomeFonte" type="text" value="MyriadPro-Regular" />
+      </label>
+      <div class="preview emptyPreview" id="previewNome">Escreva o nome</div>
+      <div class="colorSelectBox" data-cor-role="Nome">
+        <div class="colorSelectTitulo">🎨 Cor do nome</div>
+        <label class="colorSelectLabel">Escolha a cor
+          <select id="nomeCorSelect" data-select-color-role="Nome">
+            <option value="#FFFFFF">Branco</option>
+            <option value="#000000">Preto</option>
+            <option value="#D8B35A">Dourado</option>
+            <option value="#D9D9D9">Cinza</option>
+            <option value="#E53935">Vermelho</option>
+            <option value="#1E88E5">Azul</option>
+            <option value="custom">Personalizada pelo HEX abaixo</option>
+          </select>
+        </label>
+        <div class="hexSelectLinha">
+          <span>HEX</span>
+          <input id="nomeHex" type="text" value="#FFFFFF" autocomplete="off" />
+          <span id="nomeCorPreview" class="corPreviewGrande"></span>
+        </div>
+      </div>
+      <div class="control">
+        <div class="lineLabel">Tamanho: <strong id="nomeSizeLabel">120</strong></div>
+        <input id="nomeSize" type="range" min="20" max="260" step="1" value="120" />
+      </div>
+      <div class="control">
+        <div class="lineLabel">Esquerda / direita: <strong id="nomeXLabel">0,00 cm</strong></div>
+        <input id="nomeX" type="range" min="-8" max="8" step="0.05" value="0" />
+      </div>
+      <div class="control">
+        <div class="lineLabel">Cima / baixo: <strong id="nomeYLabel">0,00 cm</strong></div>
+        <input id="nomeY" type="range" min="-8" max="8" step="0.05" value="0" />
+      </div>
+      <div class="rowBtns resetRow">
+        <button id="nomeCentro" type="button">Centralizar posição</button>
+        <button id="nomePadrao" class="resetLocalBtn" type="button">↩ Redefinir nome</button>
+      </div>
+    </section>
+
+    <section class="card textCard" data-role="Frase">
+      <h2>3. Frase da capa</h2>
+      <label class="check"><input id="usarFrase" type="checkbox" checked /> Usar frase</label>
+      <label>Texto
+        <input id="fraseTexto" type="text" value="" placeholder="Escreva a frase" autocomplete="off" />
+      </label>
+      <label>Fonte PostScript
+        <input id="fraseFonte" type="text" value="MyriadPro-Regular" />
+      </label>
+      <div class="preview phrase emptyPreview" id="previewFrase">Escreva a frase</div>
+      <div class="colorSelectBox" data-cor-role="Frase">
+        <div class="colorSelectTitulo">🎨 Cor da frase</div>
+        <label class="colorSelectLabel">Escolha a cor
+          <select id="fraseCorSelect" data-select-color-role="Frase">
+            <option value="#FFFFFF">Branco</option>
+            <option value="#000000">Preto</option>
+            <option value="#D8B35A">Dourado</option>
+            <option value="#D9D9D9">Cinza</option>
+            <option value="#E53935">Vermelho</option>
+            <option value="#1E88E5">Azul</option>
+            <option value="custom">Personalizada pelo HEX abaixo</option>
+          </select>
+        </label>
+        <div class="hexSelectLinha">
+          <span>HEX</span>
+          <input id="fraseHex" type="text" value="#FFFFFF" autocomplete="off" />
+          <span id="fraseCorPreview" class="corPreviewGrande"></span>
+        </div>
+      </div>
+      <div class="control">
+        <div class="lineLabel">Tamanho: <strong id="fraseSizeLabel">42</strong></div>
+        <input id="fraseSize" type="range" min="10" max="150" step="1" value="42" />
+      </div>
+      <div class="control">
+        <div class="lineLabel">Esquerda / direita: <strong id="fraseXLabel">0,00 cm</strong></div>
+        <input id="fraseX" type="range" min="-8" max="8" step="0.05" value="0" />
+      </div>
+      <div class="control">
+        <div class="lineLabel">Cima / baixo: <strong id="fraseYLabel">0,00 cm</strong></div>
+        <input id="fraseY" type="range" min="-8" max="8" step="0.05" value="0" />
+      </div>
+      <div class="rowBtns resetRow">
+        <button id="fraseCentro" type="button">Centralizar posição</button>
+        <button id="frasePadrao" class="resetLocalBtn" type="button">↩ Redefinir frase</button>
+      </div>
+    </section>
+
+    <section class="card textCard" data-role="Lombada">
+      <h2>4. Lombada</h2>
+      <label class="check"><input id="usarLombada" type="checkbox" checked /> Usar lombada</label>
+      <label>Texto
+        <input id="lombadaTexto" type="text" value="" placeholder="Escreva a lombada" autocomplete="off" />
+      </label>
+      <label>Fonte PostScript
+        <input id="lombadaFonte" type="text" value="MyriadPro-Regular" />
+      </label>
+      <div class="preview spine emptyPreview" id="previewLombada">Escreva a lombada</div>
+      <div class="colorSelectBox" data-cor-role="Lombada">
+        <div class="colorSelectTitulo">🎨 Cor da lombada</div>
+        <label class="colorSelectLabel">Escolha a cor
+          <select id="lombadaCorSelect" data-select-color-role="Lombada">
+            <option value="#FFFFFF">Branco</option>
+            <option value="#000000">Preto</option>
+            <option value="#D8B35A">Dourado</option>
+            <option value="#D9D9D9">Cinza</option>
+            <option value="#E53935">Vermelho</option>
+            <option value="#1E88E5">Azul</option>
+            <option value="custom">Personalizada pelo HEX abaixo</option>
+          </select>
+        </label>
+        <div class="hexSelectLinha">
+          <span>HEX</span>
+          <input id="lombadaHex" type="text" value="#FFFFFF" autocomplete="off" />
+          <span id="lombadaCorPreview" class="corPreviewGrande"></span>
+        </div>
+      </div>
+      <div class="control">
+        <div class="lineLabel">Tamanho: <strong id="lombadaSizeLabel">34</strong></div>
+        <input id="lombadaSize" type="range" min="8" max="140" step="1" value="34" />
+      </div>
+      <div class="control">
+        <div class="lineLabel">Esquerda / direita: <strong id="lombadaXLabel">0,00 cm</strong></div>
+        <input id="lombadaX" type="range" min="-4" max="4" step="0.02" value="0" />
+      </div>
+      <div class="control">
+        <div class="lineLabel">Cima / baixo: <strong id="lombadaYLabel">0,00 cm</strong></div>
+        <input id="lombadaY" type="range" min="-8" max="8" step="0.05" value="0" />
+      </div>
+      <div class="rowBtns resetRow">
+        <button id="lombadaCentro" type="button">Centralizar posição</button>
+        <button id="lombadaPadrao" class="resetLocalBtn" type="button">↩ Redefinir lombada</button>
+      </div>
+    </section>
+
+    <section class="card actionCard">
+      <button id="btnMontar" class="primary" type="button">Recriar textos centralizados</button>
+      <button id="btnDiagnostico" type="button">Atualizar diagnóstico</button>
+      <pre id="resultado">Pronto.</pre>
+      <pre id="diagnostico"></pre>
+    </section>
+  </main>
+</body>
+</html>

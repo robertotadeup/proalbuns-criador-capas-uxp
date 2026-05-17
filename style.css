@@ -1,0 +1,515 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #111; color: #f2f2f2; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; font-size: 13px; width:100%; height:100%; overflow:hidden !important; }
+.app { position:fixed; inset:0; padding: 10px 10px 120px; max-width: none; width:100%; height:100vh; overflow-y:scroll !important; overflow-x:hidden !important; overscroll-behavior:contain; }
+header { padding: 8px 4px 10px; }
+h1 { font-size: 18px; margin: 0 0 4px; }
+#bootStatus { margin: 0; color: #c8b7ff; font-size: 12px; }
+.card { background: #1b1b1b; border: 1px solid #333; border-radius: 12px; padding: 12px; margin: 0 0 12px; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+h2 { margin: 0 0 10px; font-size: 15px; color: #fff; }
+label { display: block; margin: 8px 0; color: #ddd; }
+input, select, button { width: 100%; min-height: 34px; border-radius: 8px; border: 1px solid #555; background: #101010; color: #fff; padding: 7px 9px; font-size: 13px; }
+input[type='range'] { padding: 0; height: 30px; accent-color: #9b6df5; }
+button { background: #303030; border-color: #666; cursor: pointer; }
+button:hover { background: #3a3a3a; }
+.primary { background: #5a35a5; border-color: #9d7bef; font-weight: 700; height: 42px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.check { display: flex; gap: 8px; align-items: center; background: #151515; border: 1px solid #292929; border-radius: 8px; padding: 8px; }
+.check input { width: auto; min-height: auto; }
+.hint { color: #bdbdbd; font-size: 12px; line-height: 1.35; }
+.preview { height: 68px; border: 1px solid #555; border-radius: 10px; background: #0b0b0b; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; padding: 6px; margin: 8px 0; color: #fff; }
+.preview.phrase { height: 52px; }
+.control { margin: 10px 0; }
+.lineLabel { margin-bottom: 4px; color: #e7e7e7; font-size: 12px; }
+.rowBtns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+.colorBox { border: 1px solid #333; border-radius: 10px; padding: 8px; margin-top: 10px; background: #151515; }
+.swatches { display: grid; grid-template-columns: repeat(5, 34px) 1fr; gap: 8px; margin: 6px 0; align-items: center; }
+.sw { width: 34px !important; height: 34px !important; min-height: 34px !important; padding: 0 !important; border: 2px solid #777 !important; }
+.sw.active { border-color: #c8a8ff !important; box-shadow: 0 0 0 2px rgba(200,168,255,.25); }
+pre { white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; background: #0c0c0c; border: 1px solid #333; border-radius: 8px; padding: 8px; color: #d6d6d6; max-height: 210px; overflow: auto; }
+.modal.hidden { display: none !important; }
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,.72); z-index: 999; padding: 18px; display: flex; align-items: flex-start; justify-content: center; overflow: auto; }
+.modalBox { width: min(480px, 100%); background: #202020; border: 1px solid #555; border-radius: 14px; padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.55); }
+.bigColor { height: 70px; border-radius: 10px; border: 1px solid #777; background: #fff; margin: 8px 0 12px; }
+.rgb { display: grid; grid-template-columns: 60px 1fr; gap: 8px; align-items: center; }
+.rgb div { color: #eee; }
+@media (max-width: 440px) { .grid2, .rowBtns { grid-template-columns: 1fr; } }
+
+
+/* V0.4.1 — correção forte de scroll para painel UXP */
+header { position: sticky; top: 0; z-index: 20; background: rgba(17,17,17,.98); border-bottom: 1px solid #2b2b2b; padding-bottom: 8px; }
+.quickScroll { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
+.quickScroll button { min-height:30px; padding:5px 8px; font-size:12px; background:#242424; border-color:#555; }
+.card { padding: 9px; margin-bottom: 9px; border-radius: 10px; }
+h2 { font-size: 14px; margin-bottom: 7px; }
+label { margin: 6px 0; }
+input, select, button { min-height: 32px; padding: 6px 8px; }
+input[type='range'] { display:block !important; width:100% !important; min-height:34px !important; height:34px !important; padding:0 !important; margin:0 !important; touch-action:none; }
+.control { margin: 8px 0; }
+.preview { height: 54px; margin: 6px 0; }
+.preview.phrase { height: 44px; }
+.colorBox { padding:7px; }
+.actionCard { margin-bottom: 120px; }
+pre { max-height:150px; }
+.modal { overflow-y:scroll !important; align-items:flex-start; }
+.modalBox { margin-bottom:80px; }
+@media (max-height: 620px) {
+  .preview { height: 42px; }
+  .preview.phrase { height: 36px; }
+  .card { padding: 8px; }
+  h2 { font-size: 13px; }
+  pre { max-height:110px; }
+}
+
+/* V0.4.2 — cor compacta sem modal branco */
+.compactColorBox {
+  background: #121212 !important;
+  border-color: #444 !important;
+  padding: 9px !important;
+}
+.colorHeader {
+  display: grid;
+  grid-template-columns: 1fr 46px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.colorPreviewMini {
+  width: 44px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #777;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.25);
+}
+.hexLine {
+  display: grid !important;
+  grid-template-columns: 42px 1fr;
+  gap: 8px;
+  align-items: center;
+  margin: 8px 0 !important;
+  font-size: 12px;
+}
+.hexLine input {
+  height: 32px !important;
+  min-height: 32px !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 700;
+}
+.rgbInline {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 5px 8px;
+  align-items: center;
+  margin-top: 8px;
+}
+.rgbLabel {
+  color: #eee;
+  font-size: 12px;
+  font-weight: 700;
+}
+.rgbInline input[type='range'] {
+  min-height: 28px !important;
+  height: 28px !important;
+}
+.applyColorPsd {
+  margin-top: 10px !important;
+  background: #25553a !important;
+  border-color: #4da16e !important;
+  font-weight: 700 !important;
+}
+.modal, #colorModal, .bigColor { display: none !important; }
+
+/* V0.4.3 — cor visível e tempo real */
+.realTimeCheck { border-color:#326b45 !important; background:#132018 !important; }
+.visibleColorBox {
+  background:#101010 !important;
+  border:1px solid #4a4a4a !important;
+  padding:10px !important;
+}
+.colorHelp {
+  color:#cfcfcf;
+  font-size:12px;
+  line-height:1.35;
+  margin:4px 0 8px;
+}
+.visibleColorBox .swatches {
+  display:flex !important;
+  flex-wrap:wrap !important;
+  gap:8px !important;
+  margin:8px 0 10px !important;
+}
+.visibleColorBox .sw {
+  width:38px !important;
+  min-width:38px !important;
+  height:34px !important;
+  min-height:34px !important;
+  border-radius:8px !important;
+}
+.rgbRows {
+  display:block !important;
+  margin:8px 0 !important;
+}
+.rgbRow {
+  display:grid !important;
+  grid-template-columns:82px 1fr !important;
+  gap:8px !important;
+  align-items:center !important;
+  margin:6px 0 !important;
+  padding:0 !important;
+  color:#eee !important;
+}
+.rgbRow span {
+  font-size:12px !important;
+  font-weight:700 !important;
+}
+.rgbRow input[type='range'] {
+  display:block !important;
+  width:100% !important;
+  min-height:32px !important;
+  height:32px !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+.hexLine {
+  grid-template-columns:42px minmax(0,1fr) !important;
+}
+.hexLine input {
+  min-width:0 !important;
+  width:100% !important;
+  font-size:13px !important;
+  letter-spacing:.5px !important;
+}
+.applyColorPsd {
+  background:#25553a !important;
+  border-color:#4da16e !important;
+}
+
+/* V0.4.4 — seletor de cor estilo Photoshop, compacto e em tempo real */
+.rowBtns { grid-template-columns: 1fr !important; }
+.applyColorPsd { display: none !important; }
+.visibleColorBox { display: none !important; }
+.photoshopPickerBox {
+  padding: 10px !important;
+  background: #141414 !important;
+  border: 1px solid #454545 !important;
+  border-radius: 10px !important;
+}
+.pickerGrid {
+  display: grid;
+  grid-template-columns: minmax(170px, 1fr) 24px 142px;
+  gap: 10px;
+  align-items: stretch;
+}
+.svArea {
+  height: 172px;
+  min-height: 150px;
+  border: 1px solid #777;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  cursor: crosshair;
+  background:
+    linear-gradient(to top, #000 0%, rgba(0,0,0,0) 100%),
+    linear-gradient(to right, #fff 0%, hsl(var(--picker-hue, 0), 100%, 50%) 100%);
+}
+.svKnob {
+  width: 15px;
+  height: 15px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  position: absolute;
+  left: 0%;
+  top: 0%;
+  margin-left: -7px;
+  margin-top: -7px;
+  box-shadow: 0 0 0 1px #000, 0 1px 4px rgba(0,0,0,.85);
+  pointer-events: none;
+}
+.hueBar {
+  height: 172px;
+  min-height: 150px;
+  border: 1px solid #777;
+  border-radius: 999px;
+  position: relative;
+  cursor: ns-resize;
+  background: linear-gradient(to bottom,
+    #ff0000 0%,
+    #ffff00 16.66%,
+    #00ff00 33.33%,
+    #00ffff 50%,
+    #0000ff 66.66%,
+    #ff00ff 83.33%,
+    #ff0000 100%);
+}
+.hueKnob {
+  width: 30px;
+  height: 6px;
+  border: 1px solid #fff;
+  border-radius: 4px;
+  background: #111;
+  position: absolute;
+  left: 50%;
+  top: 0%;
+  margin-left: -15px;
+  margin-top: -3px;
+  box-shadow: 0 0 0 1px #000;
+  pointer-events: none;
+}
+.pickerSide {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pickerSide .swatches {
+  display: grid !important;
+  grid-template-columns: repeat(3, 32px);
+  gap: 7px !important;
+  margin: 0 !important;
+}
+.pickerSide .sw {
+  width: 32px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 !important;
+  border-radius: 7px !important;
+}
+.pickerSide .hexLine {
+  margin: 0 !important;
+}
+.pickerSide .hexLine input {
+  margin-top: 4px !important;
+}
+.colorPreviewMini {
+  border: 1px solid #aaa !important;
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 6px !important;
+}
+.miniHint {
+  margin: 0;
+  color: #bfbfbf;
+  font-size: 11px;
+  line-height: 1.25;
+}
+@media (max-width: 420px) {
+  .pickerGrid { grid-template-columns: minmax(160px, 1fr) 22px; }
+  .pickerSide { grid-column: 1 / -1; }
+  .pickerSide .swatches { grid-template-columns: repeat(5, 32px); }
+}
+
+
+/* V0.4.6 — campos sem memória e cor sempre visível */
+.colorChooserBox {
+  display:block !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  margin-top:12px !important;
+  border-color:#6b5a2a !important;
+  background:#15120b !important;
+}
+.colorTitle {
+  margin:0 0 8px !important;
+  font-size:13px !important;
+  color:#ffd77a !important;
+  font-weight:800 !important;
+}
+.emptyPreview {
+  color:#bdbdbd !important;
+  font-style:italic !important;
+}
+input::placeholder {
+  color:#9b9b9b;
+  opacity:1;
+}
+.textCard label:first-of-type {
+  margin-top:4px !important;
+}
+
+
+/* V0.4.7 — botão voltar configuração padrão */
+.resetDefaultBtn{ margin-top:8px; background:#3b2f12 !important; border-color:#d8b35a !important; color:#fff3c4 !important; font-weight:700 !important; }
+.resetRow{ grid-template-columns:1fr 1fr !important; }
+.resetRow button:nth-child(2){ background:#2a2415 !important; border-color:#9c7b2c !important; color:#ffe9a8 !important; }
+@media (max-width:440px){ .resetRow{grid-template-columns:1fr !important;} }
+
+
+/* V0.4.8 — botão Redefinir dentro do bloco do nome/frase */
+.resetRow { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.resetLocalBtn { background: #4a2b17 !important; border-color: #b66a30 !important; color: #fff !important; font-weight: 700 !important; }
+.resetLocalBtn:hover { background: #5d351c !important; }
+.resetDefaultBtn { background: #55311b !important; border-color: #c47a3a !important; font-weight: 700 !important; }
+@media (max-width: 360px) { .resetRow { grid-template-columns: 1fr; } }
+
+
+/* V0.4.9 — cor mais visível e lombada */
+.preview.spine { height: 52px; font-size: 22px; }
+.quickColorStrip{
+  display:grid;
+  grid-template-columns:auto 42px 1fr;
+  align-items:center;
+  gap:8px;
+  margin:8px 0 10px;
+  padding:8px;
+  border:1px solid #6b5a2a;
+  background:#171309;
+  border-radius:10px;
+}
+.quickColorStrip span{font-weight:800;color:#ffd77a;font-size:12px;}
+.quickColorStrip input[type="color"]{
+  display:block !important;
+  width:38px !important;
+  height:32px !important;
+  padding:0 !important;
+  border:1px solid #aaa !important;
+  border-radius:6px !important;
+  background:#222 !important;
+}
+.quickSwatches{display:flex !important;gap:6px !important;flex-wrap:wrap;margin:0 !important;}
+.quickSwatches .sw{width:28px !important;height:28px !important;min-height:28px !important;padding:0 !important;border-radius:6px !important;}
+.colorHelp{font-size:11px;color:#ddd;margin:4px 0 8px;}
+.textCard h2{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+@media (max-width:420px){.quickColorStrip{grid-template-columns:1fr 42px}.quickSwatches{grid-column:1 / -1}.pickerGrid{grid-template-columns:minmax(145px,1fr) 22px}.svArea,.hueBar{height:145px;min-height:145px}}
+
+
+/* V0.5.0 — cor simples, grande e visível */
+.quickColorStrip,
+.photoshopPickerBox,
+.colorChooserBox { display:none !important; }
+.simpleColorPanel {
+  display:block !important;
+  background:#101010;
+  border:1px solid #4d4d4d;
+  border-radius:10px;
+  padding:10px;
+  margin:8px 0 10px;
+}
+.simpleColorHeader {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:8px;
+  color:#fff;
+}
+.simpleColorPreview {
+  width:42px;
+  height:30px;
+  border-radius:8px;
+  border:1px solid #777;
+  background:#fff;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);
+  flex:0 0 auto;
+}
+.simpleColorButtons {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin:8px 0;
+}
+.simpleColorBtn {
+  min-height:36px !important;
+  font-weight:700 !important;
+  border-radius:8px !important;
+  padding:7px 8px !important;
+  width:100% !important;
+}
+.simpleColorBtn.activeColor {
+  outline:2px solid #c8a8ff;
+  box-shadow:0 0 0 3px rgba(200,168,255,.22);
+}
+.colorWhite { background:#ffffff !important; color:#111 !important; border-color:#d0d0d0 !important; }
+.colorBlack { background:#000000 !important; color:#fff !important; border-color:#777 !important; }
+.colorGold { background:#D8B35A !important; color:#111 !important; border-color:#f0d888 !important; }
+.colorGray { background:#D9D9D9 !important; color:#111 !important; border-color:#eee !important; }
+.colorRed { background:#E53935 !important; color:#fff !important; border-color:#ff8a80 !important; }
+.colorBlue { background:#1E88E5 !important; color:#fff !important; border-color:#90caf9 !important; }
+.simpleHexLine {
+  display:grid !important;
+  grid-template-columns:42px minmax(0,1fr);
+  gap:8px;
+  align-items:center;
+  margin:8px 0 0 !important;
+  font-size:12px;
+  font-weight:700;
+}
+.simpleHexLine input {
+  width:100% !important;
+  min-width:0 !important;
+  font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight:700;
+  letter-spacing:.5px;
+}
+
+
+/* V0.5.1 — COR DIRETA, SEM SELETOR ESCONDIDO */
+.quickColorStrip,.photoshopPickerBox,.colorChooserBox,.simpleColorPanel{display:none!important;}
+.corDiretaBox{
+  display:block!important;
+  background:#151515;
+  border:2px solid #5a5a5a;
+  border-radius:12px;
+  padding:10px;
+  margin:10px 0 12px;
+}
+.corDiretaTitulo{
+  font-size:13px;
+  font-weight:900;
+  color:#fff;
+  margin-bottom:8px;
+  letter-spacing:.2px;
+}
+.corDiretaBotoes{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.corDiretaBtn{
+  display:block!important;
+  width:100%!important;
+  min-height:38px!important;
+  border-radius:9px!important;
+  padding:8px!important;
+  font-weight:900!important;
+  border:2px solid #777!important;
+  opacity:1!important;
+}
+.corDiretaBtn.activeColor{
+  outline:3px solid #fff!important;
+  box-shadow:0 0 0 5px rgba(216,179,90,.35)!important;
+}
+.corWhite{background:#fff!important;color:#111!important;}
+.corBlack{background:#000!important;color:#fff!important;}
+.corGold{background:#D8B35A!important;color:#111!important;}
+.corGray{background:#D9D9D9!important;color:#111!important;}
+.corRed{background:#E53935!important;color:#fff!important;}
+.corBlue{background:#1E88E5!important;color:#fff!important;}
+.corHexLinha{
+  display:grid!important;
+  grid-template-columns:42px minmax(0,1fr) 46px;
+  gap:8px;
+  align-items:center;
+  margin-top:10px;
+  font-weight:900;
+}
+.corHexLinha input{
+  width:100%!important;
+  min-width:0!important;
+  height:34px!important;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-weight:900;
+}
+.corPreviewGrande{
+  width:42px;height:34px;border-radius:8px;border:2px solid #aaa;background:#fff;display:block;
+}
+
+
+/* V0.5.2 — cor simples por lista visível, sem botões escondidos */
+.corDiretaBox,.photoshopPickerBox,.colorChooserBox,.simpleColorPanel,.quickColorStrip{display:none!important;}
+.colorSelectBox{display:block!important;background:#111!important;border:2px solid #6b6b6b!important;border-radius:12px!important;padding:10px!important;margin:10px 0 12px!important;min-height:132px!important;}
+.colorSelectTitulo{font-size:14px!important;font-weight:900!important;color:#fff!important;margin:0 0 8px!important;}
+.colorSelectLabel{display:block!important;margin:0 0 8px!important;font-weight:800!important;color:#f5f5f5!important;}
+.colorSelectLabel select{display:block!important;width:100%!important;min-height:38px!important;margin-top:6px!important;background:#202020!important;border:2px solid #777!important;color:#fff!important;font-weight:800!important;}
+.hexSelectLinha{display:grid!important;grid-template-columns:42px minmax(0,1fr) 50px!important;gap:8px!important;align-items:center!important;margin-top:8px!important;font-weight:900!important;color:#fff!important;}
+.hexSelectLinha input{display:block!important;width:100%!important;min-width:0!important;height:38px!important;background:#050505!important;border:2px solid #777!important;color:#fff!important;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;font-weight:900!important;font-size:14px!important;}
+.corPreviewGrande{display:block!important;width:48px!important;height:38px!important;border-radius:8px!important;border:2px solid #aaa!important;background:#fff;}
